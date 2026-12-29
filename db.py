@@ -137,6 +137,17 @@ def init_db():
                 "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
                 (json.dumps(chats, ensure_ascii=False),),
             )
+        elif rc is None or not rc["value"]:
+            default_chats = [
+                {"ref": "-1005851262801", "title": "1WIN CHAT", "link": "https://t.me/+3uGf33gaFxszMGE6"},
+                {"ref": "ilhomforex", "title": "@ilhomforex", "link": "https://t.me/ilhomforex"},
+                {"ref": "darmod_isbot_chat", "title": "@darmod_isbot_chat", "link": "https://t.me/darmod_isbot_chat"},
+            ]
+            c.execute(
+                "INSERT INTO settings (key, value) VALUES ('required_chats', ?) "
+                "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                (json.dumps(default_chats, ensure_ascii=False),),
+            )
 
 
 # ---------- required chats (kanal + chatlar) ----------
